@@ -2,22 +2,32 @@
 
 本项目基于 **Synthetic_Financial_datasets_log.csv** 交易数据集，构建多种机器学习 / 深度学习模型进行潜在欺诈行为识别，并提供从数据预处理、模型训练到混合模型融合的完整流水线。
 
+--- 
+
+## 数据准备
+
+原始交易数据 `Synthetic_Financial_datasets_log.csv` 需要从 Kaggle 下载。请访问以下链接：
+[Financial Fraud Detection Dataset on Kaggle](https://www.kaggle.com/datasets/sriharshaeedala/financial-fraud-detection-dataset)
+
+下载后，请将 `Synthetic_Financial_datasets_log.csv` 文件放置于项目根目录下的 `data/` 目录中。
+
 ---
 
-## 目录结构
-
-```
-├── Synthetic_Financial_datasets_log.csv   # 原始交易数据
-├── preprocess_data.py                    # 表格预处理脚本
-├── train_models.py                       # 传统 ML 模型（LR/XGB/RF）
-├── build_graph_dataset.py                # 构建图数据集
-├── train_gnn.py                          # 图神经网络模型
-├── train_transformer.py                  # TabTransformer 模型
-├── export_embeddings.py                  # 导出图 & 序列嵌入
-├── train_hybrid.py                       # Wide & Deep 混合模型
-├── data/                                 # 预处理后的 Parquet 数据
-├── models/                               # 训练好的各类模型与指标
-└── README.md                             # 项目说明
+## 目录结构```
+├── src/                          # 所有 Python 源代码
+│   ├── preprocess_data.py        # 表格预处理脚本
+│   ├── train_models.py           # 传统 ML 模型（LR/XGB/RF）
+│   ├── build_graph_dataset.py    # 构建图数据集
+│   ├── train_gnn.py              # 图神经网络模型
+│   ├── train_transformer.py      # TabTransformer 模型
+│   ├── export_embeddings.py      # 导出图 & 序列嵌入
+│   └── train_hybrid.py           # Wide & Deep 混合模型
+├── data/                         # 所有数据文件 (原始, 中间, 嵌入)
+├── models/                       # 训练好的模型权重
+├── reports/                      # 模型的评估指标
+├── .gitignore                    # Git 忽略文件配置
+├── requirements.txt              # Python 依赖
+└── README.md                     # 项目说明
 ```
 
 ---
@@ -33,18 +43,21 @@ pipx install uv
 # 在项目根目录创建并激活虚拟环境
 uv venv
 
-# 安装通用依赖
-uv pip install pandas numpy scikit-learn xgboost joblib pyarrow
-
-# 安装 GPU 版 PyTorch（按 CUDA 版本选择）
-uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-
-# 安装 PyTorch Geometric 及其依赖（以 CUDA 12.1 + torch 2.2 为例）
-uv pip install torch_geometric pyg_lib torch_scatter torch_sparse torch_cluster -f \
-  https://data.pyg.org/whl/torch-2.2.0+cu121.html
+# 使用 uv sync 同步依赖（推荐）
+uv pip sync requirements.txt
 ```
 
-> **注意**：如不具备 NVIDIA GPU，可改装 CPU 版 PyTorch，并自动降级至 CPU 训练。
+`requirements.txt` 文件包含了项目所需的所有依赖。`uv sync` 会确保你的环境与文件内容完全一致。
+
+> **注意**：如果你的环境需要特定版本的 PyTorch（例如 GPU 版本），请先在 `requirements.txt` 中手动指定，然后再运行 `uv sync`。例如，对于 CUDA 12.1，可以添加以下行：
+> ```
+> --extra-index-url https://download.pytorch.org/whl/cu121
+> torch
+> torchvision
+> torchaudio
+> ```
+
+> 如不具备 NVIDIA GPU，可安装 CPU 版 PyTorch，并自动降级至 CPU 训练。
 
 ---
 
