@@ -150,7 +150,7 @@ def main():
     test_metrics = evaluate(model, test_loader, device)
     print("Test metrics:", test_metrics)
 
-    with open(MODEL_DIR / "transformer_metrics.json", "w", encoding="utf-8") as fp:
+    with open(Path("reports/transformer_metrics.json"), "w", encoding="utf-8") as fp:
         json.dump(test_metrics, fp, ensure_ascii=False, indent=2)
     print("模型与指标已保存到", MODEL_DIR.resolve())
 

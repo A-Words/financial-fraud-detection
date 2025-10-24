@@ -24,8 +24,8 @@ import pandas as pd
 import torch
 from sklearn.preprocessing import StandardScaler
 
-RAW_CSV = Path("Synthetic_Financial_datasets_log.csv")
-OUT_PATH = Path("graph_data.pt")
+RAW_CSV = Path("data/Synthetic_Financial_datasets_log.csv")
+OUT_PATH = Path("data/graph_data.pt")
 
 NUMERIC_COLS = [
     "amount",

@@ -16,14 +16,14 @@ import pandas as pd
 import torch
 
 # ---------- 路径 ----------
-GRAPH_PATH = Path("graph_data.pt")
+GRAPH_PATH = Path("data/graph_data.pt")
 GNN_WEIGHTS = Path("models/gnn_model.pt")
 TRANSFORMER_WEIGHTS = Path("models/transformer_model.pt")
 TRAIN_PARQUET = Path("data/train.parquet")  # 仅用来确定特征维度
 ALL_PARQUET = [Path("data/train.parquet"), Path("data/val.parquet"), Path("data/test.parquet")]
 
-GRAPH_EMB_FILE = Path("graph_emb.pt")
-SEQ_EMB_FILE = Path("seq_emb.pt")
+GRAPH_EMB_FILE = Path("data/graph_emb.pt")
+SEQ_EMB_FILE = Path("data/seq_emb.pt")
 
 # ---------- 加载 EdgeFraudGNN ----------
 from train_gnn import EdgeFraudGNN  # 类型: ignore

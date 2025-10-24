@@ -251,7 +251,7 @@ def main() -> None:
             print(f"  {k}: {v:.4f}")
 
     # 保存到 json 方便后续分析
-    with open(MODEL_DIR / "metrics.json", "w", encoding="utf-8") as fp:
+    with open(Path("reports/metrics.json"), "w", encoding="utf-8") as fp:
         json.dump(results, fp, ensure_ascii=False, indent=2)
 
     print("\n模型与指标已保存到", MODEL_DIR.resolve())

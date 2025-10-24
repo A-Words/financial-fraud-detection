@@ -29,9 +29,11 @@ from torch_geometric.data import Data
 from torch_geometric.nn import SAGEConv
 from torch_geometric.loader import NeighborLoader
 
-GRAPH_PATH = Path("graph_data.pt")
+GRAPH_PATH = Path("data/graph_data.pt")
 MODEL_DIR = Path("models")
+REPORTS_DIR = Path("reports")
 MODEL_DIR.mkdir(exist_ok=True)
+REPORTS_DIR.mkdir(exist_ok=True)
 
 EPOCHS = 5  # 图规模大，演示训练较短；可自行调大
 BATCH_SIZE = 1024  # 采样 batch (边数)
@@ -118,7 +120,7 @@ def main() -> None:
     print("Test metrics:", test_metrics)
 
     torch.save(model.state_dict(), MODEL_DIR / "gnn_model.pt")
-    with open(MODEL_DIR / "gnn_metrics.json", "w", encoding="utf-8") as fp:
+    with open(REPORTS_DIR / "gnn_metrics.json", "w", encoding="utf-8") as fp:
         json.dump(test_metrics, fp, ensure_ascii=False, indent=2)
     print("已保存 GNN 模型与指标到", MODEL_DIR.resolve())
 

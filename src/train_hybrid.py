@@ -26,8 +26,8 @@ DATA_DIR = Path("data")
 MODEL_DIR = Path("models")
 MODEL_DIR.mkdir(exist_ok=True)
 
-GRAPH_EMB = Path("graph_emb.pt")
-SEQ_EMB = Path("seq_emb.pt")
+GRAPH_EMB = Path("data/graph_emb.pt")
+SEQ_EMB = Path("data/seq_emb.pt")
 
 TRAIN_PQ = DATA_DIR / "train.parquet"
 VAL_PQ = DATA_DIR / "val.parquet"
@@ -131,7 +131,7 @@ def main():
     model.load_state_dict(torch.load(MODEL_DIR / "hybrid_model.pt"))
     test_metrics = evaluate(model, test_loader, device)
     print("Test:", test_metrics)
-    with open(MODEL_DIR / "hybrid_metrics.json", "w", encoding="utf-8") as fp:
+    with open(Path("reports/hybrid_metrics.json"), "w", encoding="utf-8") as fp:
         json.dump(test_metrics, fp, ensure_ascii=False, indent=2)
     print("已保存混合模型与指标到", MODEL_DIR.resolve())
 

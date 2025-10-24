@@ -23,7 +23,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
-DATA_PATH = Path("Synthetic_Financial_datasets_log.csv")
+DATA_PATH = Path("data/Synthetic_Financial_datasets_log.csv")
 OUTPUT_DIR = Path("data")
 RANDOM_STATE = 42
 TEST_SIZE = 0.2  # 80/20 initial split; val/test = 10% each after second split

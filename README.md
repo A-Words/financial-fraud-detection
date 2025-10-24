@@ -52,32 +52,35 @@ uv pip install torch_geometric pyg_lib torch_scatter torch_sparse torch_cluster 
 
 1. **数据预处理**（表格特征）
    ```bash
-   python preprocess_data.py
+   python src/preprocess_data.py
    ```
    在 `data/` 目录下生成 `train|val|test.parquet` 文件。
 
 2. **传统机器学习基线**
    ```bash
-   python train_models.py
+   python src/train_models.py
    ```
-   训练逻辑回归、XGBoost、随机森林，保存模型与指标至 `models/`。
+   训练逻辑回归、XGBoost、随机森林，保存模型至 `models/`，指标至 `reports/`。
 
 3. **图数据构建与 GNN**
    ```bash
-   python build_graph_dataset.py   # 生成 graph_data.pt
-   python train_gnn.py             # 训练 GraphSAGE + MLP
+   python src/build_graph_dataset.py
+   python src/train_gnn.py
    ```
+   构建图数据 `data/graph_data.pt` 并训练 GNN 模型。
 
 4. **TabTransformer 模型**
    ```bash
-   python train_transformer.py
+   python src/train_transformer.py
    ```
+   训练基于 Transformer 的表格模型。
 
 5. **导出嵌入并训练混合模型**
    ```bash
-   python export_embeddings.py     # 保存 graph_emb.pt 与 seq_emb.pt
-   python train_hybrid.py          # Wide & Deep 融合模型
+   python src/export_embeddings.py
+   python src/train_hybrid.py
    ```
+   融合图与序列信息训练最终模型。
 
 > 若仅需部分阶段，可按需跳过对应脚本。
 
@@ -85,7 +88,7 @@ uv pip install torch_geometric pyg_lib torch_scatter torch_sparse torch_cluster 
 
 ## 结果输出
 
-所有模型权重（*.pt / *.pkl / *.json）均保存在 `models/` 目录。可根据指标（AUC / F1 等）挑选最佳方案。
+所有模型权重（*.pt / *.pkl / *.json）均保存在 `models/` 目录，评估指标（*.json）保存在 `reports/` 目录。可根据指标（AUC / F1 等）挑选最佳方案。
 
 ---
 
