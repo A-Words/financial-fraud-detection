@@ -4,15 +4,6 @@ __pycache__/
 
 .claude/
 
-# Data files
-data/
-
-# Model files
-models/
-
-# Report files
-reports/
-
 # IDE configuration
 .idea/
 .vscode/
